@@ -3,314 +3,338 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Monoslice | Uma Única Pizza. A Perfeição.</title>
+    <title>FitMarmita | Sabor e Saúde no seu Dia</title>
     <style>
         /* ==========================================================================
-           CSS: Design System Minimalista & Premium
+           RESET & ESTRUTURA PARA IMAGEM TOTALMENTE VISÍVEL
            ========================================================================== */
         :root {
-            --bg-color: #faf9f6;
-            --text-main: #111111;
-            --text-muted: #666666;
-            --accent-color: #da291c; /* Vermelho clássico italiano moderno */
-            --accent-hover: #b31d14;
-            --card-bg: #ffffff;
-            --border-color: #e5e5e5;
+            --primary: #4CAF50;
+            --primary-hover: #45a049;
+            --dark: #1e272e;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
+        /* O Body renderiza a imagem limpa, em tela cheia e sem cortes */
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background: url('floptok.jpg') no-repeat center center;
+            background-size: cover;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
+            justify-content: space-between;
         }
 
-        /* Header */
+        /* ==========================================================================
+           HEADER MINIMALISTA E TRANSLÚCIDO
+           ========================================================================== */
         header {
-            border-bottom: 1px solid var(--border-color);
-            background-color: rgba(250, 249, 246, 0.8);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1000;
         }
 
-        .navbar {
-            max-width: 1100px;
+        .nav-container {
+            max-width: 1200px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.2rem 2rem;
+            padding: 0.8rem 2rem;
         }
 
         .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--white);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .cart-icon-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
             font-size: 1.2rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .logo span {
-            color: var(--accent-color);
-        }
-
-        /* Layout Principal: Monoproduto */
-        .product-container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 4rem 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 4rem;
-            align-items: center;
-        }
-
-        /* Lado Esquerdo: Visual */
-        .product-media {
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            cursor: pointer;
             position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: var(--white);
+            transition: var(--transition);
         }
 
-        .pizza-display {
-            font-size: 12rem;
-            animation: float 6s ease-in-out infinite;
-            user-select: none;
+        .cart-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
         }
 
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(5deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
-        }
-
-        .badge-unique {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background-color: var(--text-main);
-            color: #fff;
-            padding: 0.4rem 0.8rem;
+        .cart-count {
+            background-color: #ff4d4d;
+            color: white;
             font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-radius: 4px;
+            border-radius: 50%;
+            padding: 2px 6px;
+            margin-left: 5px;
+            font-weight: bold;
         }
 
-        /* Lado Direito: Informações e Checkout */
-        .product-details {
-            display: flex;
-            flex-direction: column;
+        /* Espaço vazio intencional para deixar a imagem brilhar no centro */
+        main {
+            flex-grow: 1;
         }
 
-        .tagline {
-            color: var(--accent-color);
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            margin-bottom: 0.5rem;
+        /* ==========================================================================
+           BARRA DO PRODUTO (POSICIONADA NA BASE DA TELA)
+           ========================================================================== */
+        .product-bar {
+            background: rgba(30, 39, 46, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.2rem 2rem;
+            width: 100%;
+            z-index: 900;
         }
 
-        .product-title {
-            font-size: 3rem;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            font-weight: 800;
-        }
-
-        .product-description {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-        }
-
-        /* Customizador de Quantidade / Preço */
-        .purchase-box {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
-        }
-
-        .price-row {
+        .product-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 1.5rem;
+            gap: 2rem;
         }
 
-        .price-label {
-            font-size: 1rem;
-            color: var(--text-muted);
+        .product-text {
+            color: var(--white);
         }
 
-        .price-value {
-            font-size: 2rem;
-            font-weight: 800;
+        .product-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.2rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
         }
 
-        .configurator-row {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
+        .product-desc {
+            font-size: 0.9rem;
+            color: #dcdde1;
         }
 
-        .quantity-selector {
+        .product-action {
             display: flex;
             align-items: center;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            overflow: hidden;
+            gap: 1.5rem;
+            min-width: max-content;
         }
 
-        .btn-qty {
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4cd137;
+        }
+
+        .btn-add-cart {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           CARRINHO LATERAL SIDEBAR
+           ========================================================================== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100dvh;
+            background-color: var(--white);
+            box-shadow: -8px 0 30px rgba(0,0,0,0.3);
+            z-index: 2000;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .close-cart {
             background: none;
             border: none;
-            width: 45px;
-            height: 100%;
-            font-size: 1.2rem;
+            font-size: 1.8rem;
             cursor: pointer;
-            transition: background 0.2s;
+            color: #999;
         }
 
-        .btn-qty:hover {
-            background-color: var(--bg-color);
-        }
-
-        .qty-input {
-            width: 40px;
-            text-align: center;
-            border: none;
-            font-size: 1rem;
-            font-weight: 600;
-            background: transparent;
-            pointer-events: none;
-        }
-
-        .btn-buy {
+        .cart-items-list {
             flex-grow: 1;
-            background-color: var(--accent-color);
-            color: #fff;
-            border: none;
-            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .cart-item-info h4 {
             font-size: 1rem;
-            font-weight: 700;
-            border-radius: 6px;
+            color: var(--dark);
+        }
+
+        .cart-item-info p {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: #ff4d4d;
             cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: background-color 0.2s, transform 0.1s;
+            font-weight: bold;
         }
 
-        .btn-buy:hover {
-            background-color: var(--accent-hover);
+        .cart-footer {
+            border-top: 2px solid #eee;
+            padding-top: 1.5rem;
         }
 
-        .btn-buy:active {
-            transform: scale(0.98);
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
         }
 
-        /* Footer */
-        footer {
-            margin-top: auto;
-            text-align: center;
-            padding: 2rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-color);
+        .btn-checkout {
+            width: 100%;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 1.1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100dvh;
+            background-color: rgba(0,0,0,0.4);
+            z-index: 1500;
+            display: none;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        /* Responsividade para Telas Menores */
+        @media (max-width: 768px) {
+            .product-bar-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            .product-action {
+                width: 100%;
+                justify-content: center;
+            }
+            body {
+                background-position: 35% center; /* Ajusta o enquadramento no celular */
+            }
+            .cart-sidebar { max-width: 100%; right: -100%; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ==========================================================================
-         HTML: Estrutura Direta Sem Distrações
-         ========================================================================== -->
+    <!-- Cabeçalho Flutuante Minimalista -->
     <header>
-        <div class="navbar">
-            <div class="logo">The <span>Monoslice</span></div>
-            <div style="font-size: 0.9rem; font-weight: 500; color: var(--text-muted);">Edição Limitada Diária</div>
-        </div>
+        <nav class="nav-container">
+            <div class="logo">🥗 FitMarmita</div>
+            <button class="cart-icon-btn" id="open-cart-btn">
+                🛒 Carrinho <span class="cart-count" id="cart-count">0</span>
+            </button>
+        </nav>
     </header>
 
-    <main class="product-container">
-        <!-- Mídia do Produto Único -->
-        <section class="product-media">
-            <span class="badge-unique">Nosso único produto</span>
-            <div class="pizza-display">🍕</div>
-        </section>
+    <!-- Centro Livre para Exibição da Imagem -->
+    <main></main>
 
-        <!-- Informações de Conversão -->
-        <section class="product-details">
-            <span class="tagline">O Manifesto do Sabor</span>
-            <h1 class="product-title">A Margherita Absoluta</h1>
-            <p class="product-description">
-                Não oferecemos opções porque atingimos a perfeição. Massa de fermentação natural por 48h, tomates San Marzano triturados manualmente, mozzarella de búfala fresca e folhas de manjericão colhidas no minuto do envio. Uma obra de arte singular.
-            </p>
-
-            <div class="purchase-box">
-                <div class="price-row">
-                    <span class="price-label">Preço Unitário</span>
-                    <span class="price-value" id="totalPriceDisplay">R$ 65,00</span>
-                </div>
-
-                <div class="configurator-row" id="controlsContainer">
-                    <div class="quantity-selector">
-                        <button class="btn-qty" data-action="decrease">—</button>
-                        <input type="text" class="qty-input" id="qtyInput" value="1" readonly>
-                        <button class="btn-qty" data-action="increase">+</button>
-                    </div>
-                    <button class="btn-buy" id="checkoutBtn">Encomendar Agora</button>
-                </div>
+    <!-- Barra do Produto Inferior (Não polui a imagem) -->
+    <section class="product-bar">
+        <div class="product-bar-container">
+            <div class="product-text">
+                <h1 class="product-title">Combo Semana Saudável</h1>
+                <p class="product-desc">Kit completo contendo 5 marmitas fitness exclusivas prontas para o consumo.</p>
             </div>
-        </section>
-    </main>
+            <div class="product-action">
+                <span class="product-price">R$ 119,90</span>
+                <button class="btn-add-cart" id="add-to-cart-btn">Adicionar</button>
+            </div>
+        </div>
+    </section>
 
-    <footer>
-        &copy; 2026 The Monoslice S.A. Feito artesanalmente sob demanda.
-    </footer>
-
-    <!-- ==========================================================================
-         JAVASCRIPT: State Management & Event Delegation
-         ========================================================================== -->
-    <script>
-        // Configuração de Regras de Negócio (State Consts)
-        const PRODUCT_UNIT_PRICE = 65.00;
-
-        // Estado da Aplicação (Single Source of Truth)
-        let orderState = {
-            quantity: 1
-        };
-
-        // Cache de Nós do DOM
-        const qtyInput = document.getElementById('qtyInput');
-        const totalPriceDisplay = document.getElementById('totalPriceDisplay');
-        const checkoutBtn = document.getElementById('checkoutBtn');
-        const controlsContainer = document.getElementById('controlsContainer');
-
-        // Sincronizador de Estado para a UI (Render Reativo)
-        function render() {
-            qtyInput.value = orderState.quantity;
-            const computedTotal = PRODUCT_UNIT_PRICE * orderState.quantity;
-            totalPriceDisplay.textContent = `R$ ${computedTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        }
-
-        // Mutadores de Estado
-                function updateQuantity(amount) {
-            const nextQuantity = orderState.quantity + amount;
-          }  
-           
+    <!-- Carrinho Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button class="close-cart" id="close-cart-btn">&times;</button>
+        </div>
+        
+        <div class="cart-items-list" id="cart-items-container">
+            <!-- Itens via JS -->
+        </div>
+        
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cart-total-value">R$ 0,00</span>
